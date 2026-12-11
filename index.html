@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐖𝐇𝐈𝗦𝗞𝗘𝗬 𝐇𝐀𝐂𝗞 𝗕𝗬 𝗟𝐈𝗡𝗞𝗦</title>
+    <!-- خط القاهرة الاحترافي من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-cyan: #00ff88;
+            --primary-blue: #00d4ff;
+            --accent-purple: #10b981;
+            --bg-deep: #020605;
+            --glass-bg: rgba(6, 18, 14, 0.72);
+            --glass-border: rgba(0, 255, 136, 0.28);
+            --text-main: #ecfdf5;
+            --text-muted: #86efac;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* فيديو الخلفية بوضوح أعلى بدون بهتان */
+        .bg-video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.92;
+            filter: contrast(1.06) saturate(1.08) brightness(0.95);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* طبقة تظليل خفيفة جداً لتحسين قراءة النصوص دون إطفاء الفيديو */
+        .bg-video-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(2, 6, 5, 0.12), rgba(2, 6, 5, 0.42));
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* خلفية الشبكة ثلاثية الأبعاد (Hologram Grid) */
+        .cyber-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 136, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 136, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+            z-index: 1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+
+        /* هالات الإضاءة الخلفية المتحركة */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            z-index: 1;
+            opacity: 0.25;
+            animation: floatOrb 8s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, var(--primary-cyan), transparent 70%);
+            top: 10%;
+            right: 15%;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--primary-blue), transparent 70%);
+            bottom: 10%;
+            left: 15%;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-25px, 25px) scale(1.15); }
+        }
+
+        /* البطاقة الزجاجية الهولوجرامية */
+        .holo-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 440px;
+            padding: 38px 28px 32px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.85),
+                0 0 40px rgba(0, 255, 136, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            text-align: center;
+            overflow: hidden;
+            animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(25px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* خط المسح الضوئي الهولوجرامي */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+            box-shadow: 0 0 15px var(--primary-cyan);
+            opacity: 0.7;
+            animation: scan 3.5s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0%, 100% { top: 0%; opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* شارة حالة السيرفر العلوية */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-cyan);
+            margin-bottom: 18px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #00ff88;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff88;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* شريط الوحدات الفرعية */
+        .modules-strip {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .module-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(0, 255, 136, 0.06);
+            border: 1px solid rgba(0, 255, 136, 0.18);
+            color: var(--text-muted);
+        }
+
+        /* حاوية الشعار الهولوجرامي والحلقات المدارية */
+        .holo-core {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+        }
+
+        .ring-outer {
+            width: 100%;
+            height: 100%;
+            border-top-color: var(--primary-cyan);
+            border-bottom-color: var(--primary-blue);
+            animation: spinRight 4s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
+        }
+
+        .ring-inner {
+            width: 82%;
+            height: 82%;
+            border-left-color: var(--primary-cyan);
+            border-right-color: var(--accent-purple);
+            border-style: dashed;
+            animation: spinLeft 6s linear infinite;
+        }
+
+        .core-glow {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.3), transparent 70%);
+            border-radius: 50%;
+            animation: pulseCore 2s ease-in-out infinite;
+        }
+
+        .holo-icon {
+            position: relative;
+            z-index: 2;
+            font-size: 44px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(0, 255, 136, 0.6));
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        .holo-base {
+            position: absolute;
+            bottom: -10px;
+            width: 70px;
+            height: 10px;
+            background: radial-gradient(ellipse at center, rgba(0, 255, 136, 0.45) 0%, transparent 75%);
+            border-radius: 50%;
+        }
+
+        @keyframes spinRight { 100% { transform: rotate(360deg); } }
+        @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
+        @keyframes pulseCore {
+            0%, 100% { transform: scale(0.95); opacity: 0.6; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* العناوين والنصوص */
+        .bot-name {
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--primary-cyan);
+            margin-bottom: 6px;
+        }
+
+        .loading-title {
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .dynamic-status {
+            color: var(--text-muted);
+            font-size: 14px;
+            min-height: 24px;
+            margin-bottom: 24px;
+            transition: opacity 0.3s ease;
+        }
+
+        /* شريط التقدم المطور */
+        .progress-wrapper {
+            margin-bottom: 22px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .progress-percent {
+            color: var(--primary-cyan);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 136, 0.16);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #059669, var(--primary-cyan), var(--primary-blue));
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.65);
+            transition: width 0.05s linear;
+        }
+
+        /* زر الفتح اليدوي الاحتياطي */
+        .direct-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 13px 20px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.18), rgba(0, 212, 255, 0.14));
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            border-radius: 14px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .direct-btn:hover {
+            background: linear-gradient(135deg, #00c869, #00a8cc);
+            color: #02130a;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* تذييل البطاقة */
+        .footer-note {
+            margin-top: 18px;
+            font-size: 11.5px;
+            color: rgba(134, 239, 172, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .holo-card { padding: 32px 20px 26px; }
+            .loading-title { font-size: 20px; }
+            .holo-core { width: 108px; height: 108px; }
+            .holo-icon { font-size: 38px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- فيديو الخلفية -->
+    <video class="bg-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="https://videotourl.com/videos/1796929060706-5fb08d2e-66c8-41ff-87a1-c72e08683d71.mp4" type="video/mp4">
+    </video>
+    <div class="bg-video-overlay" aria-hidden="true"></div>
+
+    <!-- عناصر الخلفية الهولوجرامية -->
+    <div class="cyber-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- البطاقة الرئيسية -->
+    <main class="holo-card">
+        <div class="scan-line"></div>
+
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>السيرفر الرئيسي متصل • ONLINE</span>
+        </div>
+
+        <div class="modules-strip">
+            <span class="module-pill"><i class="fas fa-link"></i> اختبار الروابط</span>
+            <span class="module-pill"><i class="fas fa-user-secret"></i> هندسة اجتماعية</span>
+            <span class="module-pill"><i class="fas fa-server"></i> CORE NODE</span>
+        </div>
+
+        <!-- مجسم الهولوجرام المركزي -->
+        <div class="holo-core">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-inner"></div>
+            <div class="core-glow"></div>
+            <i class="fas fa-user-secret holo-icon"></i>
+            <div class="holo-base"></div>
+        </div>
+
+        <div class="bot-name">WHISKEY // HACK LINKs</div>
+        <h1 class="loading-title">جاري الربط ببوت الاختراق والهندسة الاجتماعية</h1>
+        <p class="dynamic-status" id="status-text">السيرفر الرئيسي متصل... جاري فتح لـوحـة التحكم</p>
+
+        <!-- شريط التقدم مع النسبة المئوية -->
+        <div class="progress-wrapper">
+            <div class="progress-header">
+                <span>حالة السيرفر والربط</span>
+                <span class="progress-percent" id="progress-percent">0%</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- زر الفتح المباشر في حال لم يفتح تلقائياً -->
+        <a href="https://t.me/WHISKEY_HACK_2828_BOT" class="direct-btn" id="manual-btn">
+            <i class="fab fa-telegram"></i>
+            <span>الدخول إلى البوت الآن في تليجرام</span>
+        </a>
+
+        <div class="footer-note">
+            <i class="fas fa-shield-halved"></i>
+            <span>السيرفر الرئيسي متصل • مخصص للإخـتراق الاخـلاقـي</span>
+        </div>
+    </main>
+
+    <script>
+        const BOT_URL = "https://t.me/WHISKEY_HACK_2828_BOT";
+        const AUDIO_URL = "https://drive.google.com/uc?export=download&id=13Jk1gTzIT9cY7zVDtWcOppJZwnAYQ_Yk";
+        const DELAY_TIME = 3000; // 3 ثوانٍ
+
+        /* الصوت: يحاول أولاً، وإذا فشل ينتظر نقرة بسيطة على الشاشة ويشغله */
+        const bgAudio = new Audio(AUDIO_URL);
+        bgAudio.loop = true;
+        bgAudio.preload = "auto";
+
+        let audioStarted = false;
+
+        async function tryPlayAudio() {
+            if (audioStarted) return true;
+            try {
+                await bgAudio.play();
+                audioStarted = true;
+                cleanupClickListeners();
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function onScreenClick() {
+            tryPlayAudio();
+        }
+
+        function cleanupClickListeners() {
+            document.removeEventListener("click", onScreenClick);
+            document.removeEventListener("touchstart", onScreenClick);
+            document.removeEventListener("pointerdown", onScreenClick);
+        }
+
+        // 1. محاولة التشغيل التلقائي فور فتح الصفحة
+        tryPlayAudio();
+
+        // 2. إذا فشل التشغيل التلقائي، ينتظر أول نقرة أو لمسة بسيطة على الشاشة
+        document.addEventListener("click", onScreenClick, { passive: true });
+        document.addEventListener("touchstart", onScreenClick, { passive: true });
+        document.addEventListener("pointerdown", onScreenClick, { passive: true });
+
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('progress-percent');
+        const statusText = document.getElementById('status-text');
+
+        const statusMessages = [
+            { at: 0, text: "السيرفر الرئيسي متصل... جاري تهيئة وحدة الروابط" },
+            { at: 35, text: "جاري تحميل قوالب الهندسة الاجتماعية وتحليل المسارات..." },
+            { at: 75, text: "تمت مزامنة السيرفر الرئيسي! جاري تحويلك إلى البوت..." }
+        ];
+
+        let width = 0;
+        const stepTime = DELAY_TIME / 100;
+
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+            } else {
+                width += 1;
+                progressBar.style.width = width + '%';
+                progressPercent.textContent = width + '%';
+
+                const currentMsg = statusMessages.find(m => m.at === width);
+                if (currentMsg) {
+                    statusText.textContent = currentMsg.text;
+                }
+            }
+        }, stepTime);
+
+        // التحويل التلقائي للبوت
+        setTimeout(() => {
+            window.location.replace(BOT_URL);
+        }, DELAY_TIME);
+    </script>
+</body>
+</html>
